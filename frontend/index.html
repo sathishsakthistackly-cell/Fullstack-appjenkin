@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>CI/CD App</title></head>
+<body>
+<h1>Full Stack CI/CD App</h1>
+
+<input id="item" placeholder="Enter item"/>
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+const API="http://localhost:5000";
+
+function add(){
+  const item=document.getElementById("item").value;
+  fetch(API+"/add",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({item})
+  }).then(()=>load());
+}
+
+function load(){
+  fetch(API+"/get")
+  .then(res=>res.json())
+  .then(data=>{
+    let list=document.getElementById("list");
+    list.innerHTML="";
+    data.forEach(i=>{
+      let li=document.createElement("li");
+      li.innerText=i;
+      list.appendChild(li);
+    });
+  });
+}
+load();
+</script>
+</body>
+</html>
